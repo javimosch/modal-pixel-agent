@@ -5,3 +5,4 @@ vendor/
 .opencode/
 __pycache__/
 *.log
+.memgraph/
