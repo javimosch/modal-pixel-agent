@@ -7,15 +7,16 @@
 # Usage: watchdog.sh <run-dir>     Log: <run-dir>/watchdog.log
 run=$1; SERVER_MAX=${SERVER_MAX:-180}; TOOL_MAX=${TOOL_MAX:-900}; IDLE_MAX=${IDLE_MAX:-900}
 LOOP_MAX=${LOOP_MAX:-45}   # tool calls in a row with no project file written = read loop
-calls() { sed 's/\x1b\[[0-9;]*m//g' "$run/agent.log" 2>/dev/null | grep -cE '^(→|✱|\$|←|⚙|%) '; }
-work() { find "$run" -path "$run/.opencode" -prune -o -type f ! -name agent.log ! -name watchdog.log -printf '%T@\n' | sort -n | tail -1 | cut -d. -f1; }
+# tools.log (one line per tool call, written by ab/proxy.py) wins over scraping agent.log, which is harness-specific
+calls() { [ -f "$run/tools.log" ] && { wc -l < "$run/tools.log"; return; }; sed 's/\x1b\[[0-9;]*m//g' "$run/agent.log" 2>/dev/null | grep -cE '^(→|✱|\$|←|⚙|%) '; }
+work() { find "$run" \( -path "$run/.opencode" -o -path "$run/home" \) -prune -o -type f ! -name agent.log ! -name watchdog.log ! -name tools.log ! -name requests.jsonl -printf '%T@\n' | sort -n | tail -1 | cut -d. -f1; }
 last_work=$(work); calls_at_work=0
 log=$run/watchdog.log; say() { echo "$(date +%T) $*" | tee -a "$log"; }
 desc() { local p; for p in $(pgrep -P "$1"); do echo "$p"; desc "$p"; done; }
 sleep 20; say "watching $run (server ${SERVER_MAX}s, tool ${TOOL_MAX}s, idle ${IDLE_MAX}s)"
 while :; do
-  oc=$(pgrep -f "opencode run" | head -1)
-  [ -z "$oc" ] && { say "opencode gone, exiting"; exit 0; }
+  oc=${AGENT_PID:-$(pgrep -f "opencode run" | head -1)}
+  { [ -z "$oc" ] || ! kill -0 "$oc" 2>/dev/null; } && { say "agent gone, exiting"; exit 0; }
   for p in $(desc "$oc"); do
     age=$(ps -o etimes= -p "$p" 2>/dev/null | tr -d ' '); [ -z "$age" ] && continue
     cmd=$(ps -o args= -p "$p" | cut -c1-160)
