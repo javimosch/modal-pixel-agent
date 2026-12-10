@@ -20,3 +20,13 @@ Reading the result:
   without `PIXEL_LORA` and run the first two arms.
 - The adapter is small (rank 8, `q_proj`/`v_proj` of one layer). Its model card reports 33% less agent time on 4 tasks,
   mostly from a single task, with about the same output tokens.
+
+## First result (2026-12-10, one run per arm, L40S, 2 sequences, LoRA loaded)
+| arm | wall | requests | out tokens | HUD and clock in the video |
+|---|---|---|---|---|
+| opencode + base | 10.9 min | 49 | 76.7K | missing |
+| pi + base | 8.2 min | 44 | 50.5K | clock wrong |
+| pi + Pi LoRA | 7.8 min | 30 | 54.2K | correct |
+
+All three produced a 6.5 s video. Differences are within what one run each can show. Pi must set
+`compat.supportsReasoningEffort: false` (the server rejects `medium`).
