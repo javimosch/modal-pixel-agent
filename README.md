@@ -1,4 +1,8 @@
+<p align="center"><img src="docs/icon.svg" width="112" alt="modal-pixel-agent icon: a pixel-art lander"></p>
+
 # modal-pixel-agent
+
+**Site:** https://javimosch.github.io/modal-pixel-agent/
 
 A coding agent that writes pixel-art films, running its brain on **your own Modal GPU**.
 [opencode](https://opencode.ai) drives the [pixelcore](https://github.com/xikhar/pixelcore) skill; the model is **Qwen4-35B-A3B (FP8) served by vLLM on one L40S at ~160 tok/s**.

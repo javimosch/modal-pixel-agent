@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>modal-pixel-agent: a coding agent that writes pixel-art films</title>
+<meta name="description" content="opencode + pixelcore, with Qwen4-35B-A3B served on your own Modal GPU. Experimental spike with a 20 s example film.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="modal-pixel-agent"><meta property="og:description" content="A coding agent writing pixel-art films, with its model on your own Modal GPU.">
+<meta property="og:url" content="https://javimosch.github.io/modal-pixel-agent/"><meta property="og:image" content="https://javimosch.github.io/modal-pixel-agent/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#fbf6ee;--fg:#241a30;--mut:#6b5f73;--card:#fff;--line:#e5d9c8;--acc:#b02a37}
+@media (prefers-color-scheme:dark){:root{--bg:#150f24;--fg:#efe6d6;--mut:#a99cb5;--card:#1e1731;--line:#352a4a;--acc:#e0a030}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,sans-serif}
+main,nav,footer{max-width:900px;margin:0 auto;padding:0 20px}a{color:var(--acc)}
+nav{display:flex;justify-content:space-between;padding-top:16px;font-family:monospace}
+header{text-align:center;padding:36px 0 24px}header img{image-rendering:pixelated}
+h1{font:700 clamp(28px,7vw,46px)/1.15 monospace;margin:12px 0}h2{font-family:monospace;margin-top:48px}
+.btn{display:inline-block;margin:6px;padding:10px 20px;border:2px solid var(--acc);text-decoration:none;font-family:monospace}
+.btn.main{background:var(--acc);color:var(--bg)}
+video{width:100%;border:2px solid var(--line);background:#000;display:block}
+.note{border-left:4px solid var(--acc);padding:8px 16px;background:var(--card)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);padding:16px}.card b{font-family:monospace;display:block;font-size:20px}
+pre{background:#0d0a17;color:#efe6d6;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5}
+footer{color:var(--mut);padding-top:40px;padding-bottom:40px}
+</style></head><body>
+<nav><span>modal-pixel-agent</span><a href="https://github.com/javimosch/modal-pixel-agent">GitHub</a></nav>
+<main>
+<header><img src="icon.svg" width="112" height="112" alt="">
+<h1>A coding agent that writes pixel-art films</h1>
+<p><a href="https://opencode.ai">opencode</a> drives the <a href="https://github.com/xikhar/pixelcore">pixelcore</a> skill. The model, Qwen4-35B-A3B, runs on your own Modal GPU.</p>
+<a class="btn main" href="https://github.com/javimosch/modal-pixel-agent">Get the code</a><a class="btn" href="#start">Quick start</a></header>
+<video src="film.mp4" controls muted loop autoplay playsinline aria-label="20 second pixel-art Mars landing film"></video>
+<p>"ARES I", 20 s, silent: entry and parachute, retro-burn touchdown, ladder, flag. The agent wrote it as three acts.</p>
+<p class="note"><b>Experimental spike.</b> The story reads, but the art is rough: washed skies, a small lander, style drift between acts. A single 20 s brief failed twice; building one act per run is what worked. Runs cost money on your Modal account.</p>
+<h2>Measured on one L40S</h2>
+<div class="grid"><div class="card"><b>~160 tok/s</b>single-stream decode, 1K to 32K context</div><div class="card"><b>&lt; 0.2 s</b>cached time to first token</div><div class="card"><b>4–5 min</b>cold start, then scale to zero after 10 min idle</div></div>
+<h2>What is in the repo</h2>
+<div class="grid"><div class="card"><b>modal/</b>go/no-go benchmark and an OpenAI-compatible vLLM endpoint</div><div class="card"><b>scripts/</b>act-by-act runner and a watchdog against stuck servers and read loops</div><div class="card"><b>examples/mars/</b>briefs, clips and sources of the film</div><div class="card"><b>.agents/skills/</b>a skill so your agent can drive all of it</div></div>
+<h2 id="start">Quick start</h2>
+<p>Needs a Modal account, opencode, Node 22+, ffmpeg and Chrome. The new repo layout has not yet been run end to end on a fresh machine.</p>
+<pre>pip install modal &amp;&amp; modal setup
+modal secret create pixel-agent-key VLLM_API_KEY=$(openssl rand -hex 24)
+(cd modal &amp;&amp; GPU=L40S modal run bench.py)   # downloads ~37 GB once
+(cd modal &amp;&amp; modal deploy serve.py)         # prints your endpoint URL
+# put PIXEL_LLM_URL and PIXEL_LLM_KEY in .env
+set -a; . ./.env; set +a
+examples/mars/run.sh</pre>
+</main><footer>MIT. pixelcore is fetched from its own repository, not included. <code>modal app stop pixel-agent-llm</code> when you are done.</footer>
+</body></html>
