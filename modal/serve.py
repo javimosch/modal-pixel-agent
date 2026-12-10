@@ -23,7 +23,7 @@ def serve():
         # adapter files only: the repo also holds ~200 GB of GGUF builds
         path = snapshot_download(LORA_REPO, revision=LORA_REV,
                                  allow_patterns=['adapter_config.json', 'adapter_model.safetensors'])
-        extra = ['--gpu-memory-utilization', '0.97',  # the adapter needs ~0.2 GiB more KV room
+        extra = ['--gpu-memory-utilization', '0.97', '--max-num-seqs', '2',  # the adapter needs more KV room
                  '--enable-lora', '--max-lora-rank', '8', '--lora-modules', f'qwen4-35b-pi={path}']
     subprocess.Popen(SERVE + extra + ['--host', '0.0.0.0', '--served-model-name', 'qwen4-35b',
                                       '--api-key', os.environ['VLLM_API_KEY']])
