@@ -27,7 +27,7 @@ if [ "$arm" = opencode ]; then
 else
   mkdir -p "$run/home/pi"
   cat > "$run/home/pi/models.json" <<J
-{"providers":{"modal":{"baseUrl":"$local_url/v1","api":"openai-completions","apiKey":"\$PIXEL_LLM_KEY",
+{"providers":{"modal":{"baseUrl":"$local_url/v1","api":"openai-completions","apiKey":"\$PIXEL_LLM_KEY","compat":{"supportsReasoningEffort":false},
 "models":[{"id":"$model","name":"$model","reasoning":true,"input":["text","image"],"contextWindow":131072,"maxTokens":16384}]}}}
 J
   cmd=("$bin" --agent-dir "$run/home/pi" --provider modal --model "$model" --no-session --no-context-files

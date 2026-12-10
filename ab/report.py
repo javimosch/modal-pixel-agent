@@ -4,7 +4,8 @@ import json, os, sys
 
 print('| run | wall s | rc | video | requests | tool calls | out tok | in tok | ttft s | gen s | between s | gen tok/s |')
 print('|' + '---|' * 12)
-for run in sys.argv[1:]:
+dirs = [a for a in sys.argv[1:] if os.path.isdir(a)]
+for run in dirs:
     run = run.rstrip('/')
     try:
         R = [json.loads(l) for l in open(f'{run}/requests.jsonl')]
