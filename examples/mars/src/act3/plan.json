@@ -1,0 +1,463 @@
+{
+  "version": 1,
+  "act": "II retro-burn-touchdown",
+  "note": "Reference mirror of act2/main.js (ENV/palette built in code). Timeline constants and decisions live in DECISIONS.md.",
+  "size": [
+    480,
+    270
+  ],
+  "scene": [
+    480,
+    270
+  ],
+  "seed": 21,
+  "tones": "local",
+  "source": {
+    "kind": "brief",
+    "continuity": "Act I ../mars-entry; mission clock continues from T+05:15"
+  },
+  "palette": {
+    "colors": [
+      8020568,
+      9072738,
+      10124908,
+      11177080,
+      12360838,
+      13414036,
+      14467234,
+      15257776,
+      16183004,
+      15391936,
+      14206116,
+      14732456,
+      13679254,
+      6970454,
+      9074792,
+      5129278,
+      15258800,
+      12885112,
+      11569768,
+      10386012,
+      11305048,
+      9990220,
+      8806980,
+      13542524,
+      12358768,
+      11175010,
+      12094048,
+      10910292,
+      9727050,
+      10384464,
+      9201222,
+      8017980,
+      15920348,
+      14209212,
+      11840150,
+      9340532,
+      11544626,
+      7870496,
+      6866140,
+      10020084,
+      2779256,
+      2500142,
+      3816004,
+      5395038,
+      6974070,
+      10133672,
+      7238780,
+      14725184,
+      12619824,
+      10122276,
+      8018460,
+      15792895,
+      13166847,
+      8963312,
+      4753608,
+      2906264,
+      15761456,
+      13129760,
+      9057300,
+      15249544,
+      13668448,
+      12089416,
+      10380344,
+      16771268,
+      16767136,
+      0,
+      15245368,
+      14694440,
+      15260872,
+      16762980,
+      12102808
+    ],
+    "ramps": {
+      "main": [
+        8020568,
+        9072738,
+        10124908,
+        11177080,
+        12360838,
+        13414036,
+        14467234,
+        15257776,
+        16183004,
+        15391936,
+        14206116,
+        14732456,
+        13679254,
+        6970454,
+        9074792,
+        5129278,
+        15258800,
+        12885112,
+        11569768,
+        10386012,
+        11305048,
+        9990220,
+        8806980,
+        13542524,
+        12358768,
+        11175010,
+        12094048,
+        10910292,
+        9727050,
+        10384464,
+        9201222,
+        8017980,
+        15920348,
+        14209212,
+        11840150,
+        9340532,
+        11544626,
+        7870496,
+        6866140,
+        10020084,
+        2779256,
+        2500142,
+        3816004,
+        5395038,
+        6974070,
+        10133672,
+        7238780,
+        14725184,
+        12619824,
+        10122276,
+        8018460,
+        15792895,
+        13166847,
+        8963312,
+        4753608,
+        2906264,
+        15761456,
+        13129760,
+        9057300,
+        15249544,
+        13668448,
+        12089416,
+        10380344,
+        16771268,
+        16767136,
+        0,
+        15245368,
+        14694440,
+        15260872,
+        16762980,
+        12102808
+      ]
+    }
+  },
+  "planes": [
+    {
+      "name": "play",
+      "depth": 0,
+      "value": [
+        52,
+        68
+      ]
+    },
+    {
+      "name": "bg1",
+      "depth": 0.36,
+      "value": [
+        30,
+        62
+      ]
+    },
+    {
+      "name": "bg2",
+      "depth": 0.67,
+      "value": [
+        24,
+        58
+      ]
+    },
+    {
+      "name": "bg3",
+      "depth": 1,
+      "value": [
+        20,
+        52
+      ]
+    },
+    {
+      "name": "sky",
+      "depth": 1,
+      "value": [
+        20,
+        60
+      ]
+    }
+  ],
+  "shapes": [
+    {
+      "id": "lander",
+      "plane": "play",
+      "role": "accent",
+      "shape": {
+        "box": [
+          0.46,
+          0.71,
+          0.075,
+          0.17
+        ],
+        "kind": "rect"
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "main",
+        "body": 2,
+        "cast": "form"
+      },
+      "tone": 15920348
+    },
+    {
+      "id": "plume",
+      "plane": "play",
+      "role": "light",
+      "shape": {
+        "box": [
+          0.455,
+          0.85,
+          0.09,
+          0.15
+        ],
+        "kind": "rect"
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "main",
+        "emis": 1,
+        "cast": "none"
+      },
+      "tone": 15792895
+    },
+    {
+      "id": "dust",
+      "plane": "play",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0.33,
+          0.79,
+          0.34,
+          0.14
+        ],
+        "kind": "rect"
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "main",
+        "body": 1,
+        "cast": "form"
+      },
+      "tone": 13668448
+    },
+    {
+      "id": "mesas-far",
+      "plane": "bg3",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0,
+          0.3,
+          1,
+          0.24
+        ],
+        "kind": "rect"
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "main",
+        "body": 2,
+        "cast": "form"
+      },
+      "tone": 12885112
+    },
+    {
+      "id": "mesas-mid",
+      "plane": "bg2",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0,
+          0.4,
+          1,
+          0.22
+        ],
+        "kind": "rect"
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "main",
+        "body": 2,
+        "cast": "form"
+      },
+      "tone": 11305048
+    },
+    {
+      "id": "floor",
+      "plane": "bg1",
+      "role": "mass",
+      "shape": {
+        "box": [
+          0,
+          0.62,
+          1,
+          0.38
+        ],
+        "kind": "rect"
+      },
+      "form": {
+        "kind": "flat"
+      },
+      "material": {
+        "ramp": "main",
+        "body": 2,
+        "cast": "form"
+      },
+      "tone": 12094048
+    }
+  ],
+  "light": {
+    "key": {
+      "behind": true,
+      "azimuth": 116,
+      "elevation": 26,
+      "color": 15916728,
+      "intensity": 0.9
+    },
+    "fill": {
+      "near": 0.4,
+      "far": 0.5
+    },
+    "haze": {
+      "color": 13674624,
+      "from": 0.16,
+      "to": 0.5
+    },
+    "lamps": [],
+    "mirrors": []
+  },
+  "motion": [
+    {
+      "shape": "lander",
+      "op": "move",
+      "amp": 0.23,
+      "why": "vertical descent y 64->210 px, easeOut after ignition"
+    },
+    {
+      "shape": "lander",
+      "op": "cycle",
+      "field": "pulse",
+      "period": 0.65,
+      "why": "gear settle + heavy touchdown shake, decaying"
+    },
+    {
+      "shape": "plume",
+      "op": "flicker",
+      "period": 0.1,
+      "why": "Mach-diamond shimmer, held 3-tick steps"
+    },
+    {
+      "shape": "dust",
+      "op": "warp",
+      "field": "ripple",
+      "why": "billowing terracotta dust walls spreading left/right"
+    }
+  ],
+  "regions": [
+    {
+      "name": "lander",
+      "box": [
+        0.44,
+        0.68,
+        0.12,
+        0.22
+      ],
+      "shape": "lander"
+    },
+    {
+      "name": "plume",
+      "box": [
+        0.43,
+        0.8,
+        0.14,
+        0.13
+      ],
+      "shape": "plume",
+      "L": [
+        35,
+        100
+      ]
+    },
+    {
+      "name": "dust",
+      "box": [
+        0.3,
+        0.76,
+        0.4,
+        0.18
+      ],
+      "shape": "dust"
+    },
+    {
+      "name": "mesas",
+      "box": [
+        0,
+        0.28,
+        1,
+        0.36
+      ],
+      "shape": "mesas-mid"
+    },
+    {
+      "name": "floor",
+      "box": [
+        0,
+        0.62,
+        1,
+        0.38
+      ],
+      "shape": "floor"
+    },
+    {
+      "name": "hud",
+      "box": [
+        0,
+        0,
+        1,
+        0.065
+      ]
+    }
+  ]
+}

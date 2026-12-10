@@ -1,0 +1,34 @@
+{
+  "gpu": "L40S",
+  "model": "Qwen/Qwen4-35B-A3B-FP8",
+  "startup_s": 255,
+  "ctx1000": {
+    "prompt": 1060,
+    "decode_tps": [
+      162.7,
+      168.2
+    ],
+    "ttft_cold": 0.13,
+    "ttft_cached": 0.14
+  },
+  "ctx8000": {
+    "prompt": 8181,
+    "decode_tps": [
+      160.8,
+      177.6
+    ],
+    "ttft_cold": 0.87,
+    "ttft_cached": 0.14
+  },
+  "ctx32000": {
+    "prompt": 32522,
+    "decode_tps": [
+      163.6,
+      159.3
+    ],
+    "ttft_cold": 2.8,
+    "ttft_cached": 0.19
+  },
+  "tool_call_ok": true,
+  "GO": true
+}

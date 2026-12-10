@@ -1,0 +1,7 @@
+.env
+.llm-key
+runs/
+vendor/
+.opencode/
+__pycache__/
+*.log

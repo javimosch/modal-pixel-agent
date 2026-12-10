@@ -1,0 +1,17 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "modal": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Modal vLLM",
+      "options": {
+        "baseURL": "{env:PIXEL_LLM_URL}/v1",
+        "apiKey": "{env:PIXEL_LLM_KEY}"
+      },
+      "models": {
+        "qwen4-35b": { "name": "Qwen4-35B-A3B (Modal L40S)", "limit": { "context": 131072, "output": 16384 } }
+      }
+    }
+  },
+  "model": "modal/qwen4-35b"
+}

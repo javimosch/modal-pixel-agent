@@ -1,0 +1,133 @@
+{
+ "version": 1,
+ "size": [
+  480,
+  270
+ ],
+ "scene": [
+  480,
+  270
+ ],
+ "seed": 1,
+ "tones": "local",
+ "source": {
+  "kind": "brief"
+ },
+ "palette": {
+  "colors": [
+   3618615,
+   5921370,
+   8421504,
+   11053224,
+   13816530
+  ],
+  "ramps": {
+   "r1": [
+    3618615,
+    5921370,
+    8421504,
+    11053224,
+    13816530
+   ]
+  }
+ },
+ "planes": [
+  {
+   "name": "play",
+   "depth": 0,
+   "value": [
+    52,
+    68
+   ]
+  },
+  {
+   "name": "bg1",
+   "depth": 0.33,
+   "value": [
+    20,
+    60
+   ]
+  },
+  {
+   "name": "bg2",
+   "depth": 0.67,
+   "value": [
+    20,
+    60
+   ]
+  },
+  {
+   "name": "bg3",
+   "depth": 1,
+   "value": [
+    20,
+    60
+   ]
+  },
+  {
+   "name": "sky",
+   "depth": 1,
+   "value": [
+    20,
+    60
+   ]
+  }
+ ],
+ "shapes": [
+  {
+   "id": "a",
+   "plane": "play",
+   "role": "mass",
+   "shape": {
+    "box": [
+     0,
+     0.7,
+     1,
+     0.3
+    ]
+   },
+   "form": {
+    "kind": "flat"
+   },
+   "material": {
+    "ramp": "r1",
+    "body": 2,
+    "cast": "form"
+   },
+   "tone": 8421504
+  }
+ ],
+ "light": {
+  "key": {
+   "azimuth": 120,
+   "elevation": 45,
+   "behind": false,
+   "color": 16777215,
+   "intensity": 1
+  },
+  "fill": {
+   "near": 0.4,
+   "far": 0.5
+  },
+  "haze": {
+   "color": 8423568,
+   "from": 0.2,
+   "to": 0.6
+  },
+  "lamps": [],
+  "mirrors": []
+ },
+ "motion": [],
+ "regions": [
+  {
+   "name": "a",
+   "box": [
+    0,
+    0.7,
+    1,
+    0.3
+   ],
+   "shape": "a"
+  }
+ ]
+}
