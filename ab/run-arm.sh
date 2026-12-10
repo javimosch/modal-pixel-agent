@@ -33,6 +33,8 @@ J
   cmd=("$bin" --agent-dir "$run/home/pi" --provider modal --model "$model" --no-session --no-context-files
        --no-extensions --no-mcp --no-skills --skill "$run/.opencode/skills/pixelcore" --print "$(cat "$brief")")
 fi
+# pixelcore's render server defaults to a shared port; give each arm its own
+export PX_PORT=$(python3 -c 'import socket;s=socket.socket();s.bind(("",0));print(s.getsockname()[1])')
 start=$(date +%s)
 cd "$run"
 HOME=$run/home XDG_CONFIG_HOME=$run/home/.config XDG_DATA_HOME=$run/home/.share PIXEL_LLM_URL=$local_url \
@@ -41,4 +43,4 @@ AGENT_PID=$agent "$ROOT/scripts/watchdog.sh" "$run" & dog=$!
 rc=0; wait $agent || rc=$?
 echo "{\"arm\":\"$arm\",\"rc\":$rc,\"wall_s\":$(( $(date +%s) - start )),\"preview\":$([ -f act2/preview.mp4 ] && echo true || echo false)}" > result.json
 cat result.json
-kill $dog 2>/dev/null || true; cd "$ROOT"; mkdir -p runs; mv "$run" "runs/$name"; echo "$ROOT/runs/$name"
+kill $dog 2>/dev/null || true; pkill -f "[s]erve.mjs.*$run" || true; cd "$ROOT"; mkdir -p runs; mv "$run" "runs/$name"; echo "$ROOT/runs/$name"
